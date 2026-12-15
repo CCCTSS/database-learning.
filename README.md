@@ -2,7 +2,7 @@
 
 Interactive lessons on database management for CSEC Information Technology, Section 6 (syllabus CXC 30/G/SYLL 17, effective May-June 2020).
 
-`index.html` is the whole site: five narrated presentations, five simulators, exit checks, a glossary and a learning record. It needs no server, account or build step.
+`index.html` is the whole site: five narrated presentations, five simulators, exit checks, memory games, a glossary and a learning record. It needs no server, account or build step.
 
 | Lesson | Simulator |
 | --- | --- |
