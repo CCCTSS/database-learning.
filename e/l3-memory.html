@@ -19,7 +19,7 @@ select,input:not([type=checkbox]):not([type=radio]),textarea{min-height:44px;wid
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:var(--bg);padding:10px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.emb header,.emb footer,.emb .rt0,.emb .lh,.emb .steps,.emb .skip{display:none}.emb .band{padding:14px 4px}body.emb{background:#fff}
+.emb header,.emb footer,.emb .rt0,.emb .lh,.emb .steps,.emb .skip{display:none}.emb .band{padding:14px 4px}body.emb{background:#fff}.ehint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);background:#111;color:#fff;border-radius:99px;padding:6px 16px;font-weight:600;font-size:.9rem;pointer-events:none;white-space:nowrap}
 .calm *{animation:none!important;transition:none!important}
 </style></head><body>
 <a class="skip" href="#main" id="skip">Skip to lesson content</a>
@@ -366,5 +366,5 @@ const route=first=>{const h=window.EMB?EMB.p:location.hash.slice(1)||'home',P=$(
 $('#skip').onclick=ev=>{ev.preventDefault();$('#main').focus()};$$('h1').forEach(h=>h.style.outline='0');addEventListener('hashchange',route);if(!window.EMB&&!document.getElementById('p-'+(location.hash.slice(1)||'home')))location.hash='home';route(true);
 // ---------- embed mode: one part of a lesson shown inside a WordPress page
 if(window.EMB){document.body.classList.add('emb');if(EMB.b)$$('#p-'+EMB.p+' .band').forEach(b=>b.hidden=b.id!=EMB.b);
-const sec=(location.hash.match(/secret=([\da-z]+)/i)||[])[1];let last=0;const tell=()=>{const h=Math.ceil($('#main').getBoundingClientRect().height)+4;if(h!=last&&parent!=window){last=h;parent.postMessage({message:'height',value:h,secret:sec},'*')}};new ResizeObserver(tell).observe($('#main'));tell();addEventListener('load',()=>{last=0;tell()})}
+const sec=(location.hash.match(/secret=([\da-z]+)/i)||[])[1];let last=0;const tell=()=>{const h=Math.ceil($('#main').getBoundingClientRect().height)+4;if(h!=last&&parent!=window){last=h;parent.postMessage({message:'height',value:h,secret:sec},'*')}};const hint=document.createElement('div');hint.className='ehint';hint.textContent='Scroll inside this box for more';document.body.append(hint);const hs=()=>hint.hidden=document.documentElement.scrollHeight-innerHeight-scrollY<40;addEventListener('scroll',hs,{passive:true});addEventListener('resize',hs);setInterval(hs,700);new ResizeObserver(tell).observe($('#main'));tell();addEventListener('load',()=>{last=0;tell()})}
 }</script></body></html>
