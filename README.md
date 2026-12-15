@@ -12,7 +12,9 @@ Interactive lessons on database management for CSEC Information Technology, Sect
 | 4. Ask with queries | Query Studio |
 | 5. Forms and reports | Form and Report Designer |
 
-Lesson pages with the YouTube videos: https://databaselearningtt.wordpress.com
+For Form 5 students aged 15–17.
+
+Main website: https://databaselearningtt.wordpress.com
 
 ## Publish with GitHub Pages
 
