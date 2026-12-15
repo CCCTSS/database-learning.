@@ -19,6 +19,7 @@ select,input:not([type=checkbox]):not([type=radio]),textarea{min-height:44px;wid
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:var(--bg);padding:10px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.emb header,.emb footer,.emb .rt0,.emb .lh,.emb .steps,.emb .skip{display:none}.emb .band{padding:14px 4px}body.emb{background:#fff}
 .calm *{animation:none!important;transition:none!important}
 </style></head><body>
 <a class="skip" href="#main" id="skip">Skip to lesson content</a>
@@ -361,6 +362,9 @@ const marks=()=>{const R=n=>['p','s','q'].filter(k=>S.done[k+n]).length;L.forEac
 $('#nm').value=S.name;$('#nm').oninput=ev=>{S.name=ev.target.value;save()};$('#rc').onclick=()=>copy(`Database Learning learning record\nName: ${S.name||'(not entered)'}\nDate: ${new Date().toLocaleDateString('en-GB')}\n`+L.map((l,i)=>`Lesson ${i+1}, ${l.name}: presentation ${S.done['p'+(i+1)]?'done':'not yet'}; practice ${S.done['s'+(i+1)]?'done':'not yet'}; exit check ${S.score[i+1]!=null?S.score[i+1]+' of 5':'not yet'}`).join('\n'),$('#rf'));
 let arm=0;$('#rx').onclick=ev=>{if(!arm){arm=1;ev.target.textContent='Select again to clear everything';return}arm=0;ev.target.textContent='Clear my progress';S.done={};S.score={};S.best={};S.name='';$('#nm').value='';save();say($('#rf'),true,'Progress cleared on this device.')};
 const size=()=>{document.documentElement.style.setProperty('--fs',S.size+'px');[16,19,22].forEach((z,i)=>$('#t'+(i+1)).setAttribute('aria-pressed',z==S.size));document.body.classList.toggle('calm',S.calm)};[16,19,22].forEach((z,i)=>$('#t'+(i+1)).onclick=()=>{S.size=z;save();size()});$('#calm').checked=S.calm;$('#narr').checked=S.narr;$('#calm').onchange=ev=>{S.calm=ev.target.checked;save();size()};$('#narr').onchange=ev=>{S.narr=ev.target.checked;save()};size();marks();
-const route=first=>{const h=location.hash.slice(1)||'home',P=$('#p-'+CSS.escape(h));if(!P?.matches('[data-page]'))return;stops.forEach(f=>f());$$('[data-page]').forEach(p=>p.hidden=p!=P);$$('nav a').forEach(a=>{if(a.getAttribute('href')=='#'+h){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});if(first!==true){scrollTo(0,0);$('h1',P)?.focus({preventScroll:true})}};
-$('#skip').onclick=ev=>{ev.preventDefault();$('#main').focus()};$$('h1').forEach(h=>h.style.outline='0');addEventListener('hashchange',route);if(!document.getElementById('p-'+(location.hash.slice(1)||'home')))location.hash='home';route(true);
+const route=first=>{const h=window.EMB?EMB.p:location.hash.slice(1)||'home',P=$('#p-'+CSS.escape(h));if(!P?.matches('[data-page]'))return;stops.forEach(f=>f());$$('[data-page]').forEach(p=>p.hidden=p!=P);$$('nav a').forEach(a=>{if(a.getAttribute('href')=='#'+h){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current')});if(first!==true){scrollTo(0,0);$('h1',P)?.focus({preventScroll:true})}};
+$('#skip').onclick=ev=>{ev.preventDefault();$('#main').focus()};$$('h1').forEach(h=>h.style.outline='0');addEventListener('hashchange',route);if(!window.EMB&&!document.getElementById('p-'+(location.hash.slice(1)||'home')))location.hash='home';route(true);
+// ---------- embed mode: one part of a lesson shown inside a WordPress page
+if(window.EMB){document.body.classList.add('emb');if(EMB.b)$$('#p-'+EMB.p+' .band').forEach(b=>b.hidden=b.id!=EMB.b);
+const sec=(location.hash.match(/secret=([\da-z]+)/i)||[])[1];let last=0;const tell=()=>{const h=Math.ceil($('#main').getBoundingClientRect().height)+4;if(h!=last&&parent!=window){last=h;parent.postMessage({message:'height',value:h,secret:sec},'*')}};new ResizeObserver(tell).observe($('#main'));tell();addEventListener('load',()=>{last=0;tell()})}
 }</script></body></html>
