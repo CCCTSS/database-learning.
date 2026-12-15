@@ -1,0 +1,84 @@
+LUMI ACTIVITY PACK - DATABASE LEARNING
+Five H5P activities, one for each lesson. All text is ready to paste.
+
+HOW TO ADD EACH ONE (about 3 minutes)
+1. Sign in at https://app.lumi.education and create new H5P content.
+2. Choose the content type named below.
+3. Paste the title, the task description and the text.
+   A word between *asterisks* becomes the word students must drag, type or mark.
+4. Save. Open Share, choose the link option and copy the link.
+5. Send the five links to Claude, or paste them into the LUMI list in index.html on GitHub. Each activity then appears on its lesson page.
+
+
+LESSON 1 - content type: DRAG THE WORDS
+Title: From paper to database
+Task description: Drag each word to the right place.
+Text:
+A database is an *organised* repository of information.
+A relational database is a collection of related *tables*.
+Each row in a table is one *record*.
+Each column holds one kind of detail and is called a *field*.
+Changing a detail so that it is current is called an *update*.
+Finding and bringing back information is called *retrieval*.
+
+
+LESSON 2 - content type: FILL IN THE BLANKS
+Title: Design a Students table
+Task description: Type the missing word or data type.
+Text:
+(A slash between words means that either answer is accepted.)
+StudentID mixes letters and digits, so its data type is *Short Text/text*.
+A data type that rejects 31/02/2010 is the *date* data type.
+FeePaid holds money, so its data type is *currency*.
+A field with only two possible answers, Yes or No, has the *logical* data type.
+The field that uniquely identifies each record is the *primary* key.
+Records are entered in *Datasheet* View.
+
+
+LESSON 3 - content type: DRAG THE WORDS
+Title: Which key is it?
+Task description: Drag the correct key or relationship into each sentence.
+Text:
+StudentID in the Students table is the *primary* key.
+ClassID in the Students table is a *foreign* key.
+CardNo is unique and could be chosen as the primary key, so it is a *candidate* key.
+LastName helps us sort records but can repeat, so it is a *secondary* key.
+One class has many students. This is a one-to-*many* relationship.
+Each student has one library card. This is a one-to-*one* relationship.
+
+
+LESSON 4 - content type: SINGLE CHOICE SET
+Title: Query detective
+(The first answer in each set is the correct one. Lumi shuffles them for students.)
+
+Question: Which criterion finds students who paid at least $250?
+>=250
+>250
+<=250
+
+Question: Where do two criteria go if both must be true?
+On the same row
+On different rows
+In the Sort row
+
+Question: Which criteria find students in 5A or 5C?
+"5A" on the Criteria row and "5C" on the Or row
+"5A" And "5C" on one row
+"5A5C"
+
+Question: Which is a correct calculated field?
+Balance: [ActivityFee]-[FeePaid]
+Balance = ActivityFee minus FeePaid
+[Balance]
+
+Question: A query runs but shows the wrong students. What should you check first?
+The criteria
+The colour of the table
+The file name
+
+
+LESSON 5 - content type: MARK THE WORDS
+Title: Build a better report
+Task description: Mark every word that names a report feature.
+Text:
+The principal needs a report. First we *group* the records by class and *sort* the names. Then we add a *sum* to show the total paid, a *count* to show how many students there are and an *average* to show a typical payment. Last, we give the report a specific *title* and save it.
