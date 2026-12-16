@@ -1,4 +1,4 @@
-# Database Learning
+# Learning Database
 
 Interactive lessons on database management for CSEC Information Technology, Section 6 (syllabus CXC 30/G/SYLL 17, effective May-June 2020).
 
@@ -14,7 +14,7 @@ Interactive lessons on database management for CSEC Information Technology, Sect
 
 For Form 5 students aged 15–17.
 
-Main website: https://databaselearningtt.wordpress.com
+Main website: https://learningdatabasett.wordpress.com
 
 ## Publish with GitHub Pages
 
