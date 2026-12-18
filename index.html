@@ -119,7 +119,7 @@ quiz:[['Which is the best definition of a database?',['Any file saved on a compu
 ['Which information belongs in a student records database?',['Student ID, name, date of birth, class','The canteen menu','The words of the school song'],0,['Correct. Each is a detail recorded for every student.','A menu is not a detail about a student.','This is a document, not a detail about a student.']],
 ['How does organising attendance data help the principal?',['It stops students being absent','It makes the computer faster','Absent students in any class can be listed quickly'],2,['Data supports decisions. It does not change behaviour by itself.','The gain is in finding information, not in computer speed.','Correct. Organised data answers a specific question quickly.']]],
 next:'Name one organisation in Trinidad and Tobago that would benefit from a database. List four details it would store.'},
-{k:'#0a5cff',name:'Create a table',so:'Specific Objectives 2 and 3',min:40,intro:'Turn the idea into a working table: name the fields, pick data types, set a primary key and enter records.',
+{k:'#0a5cff',name:'Create a table',so:'Specific Objectives 2 and 3',min:45,intro:'Turn the idea into a working table: name the fields, pick data types, set a primary key and enter records.',
 goals:['Create and save a database named CTS_StudentRecords.accdb.','Design a Students table with five fields, suitable data types and a primary key.','Enter five accurate records.'],
 warm:['Without looking back: what is a database, and why would a school use related tables?','A database is an organised repository of information. Related tables let each fact be stored once, so it is quick to find and easy to update.'],
 title:'Design first, then enter data',sc:[
@@ -138,7 +138,7 @@ quiz:[['What is a field?',['One complete row','One column that holds one kind of
 ['BusPass holds only two possible values. Its data type is',['logical (Yes/No)','date/time','numeric'],0,['Correct. The syllabus calls this type logical.','There is no date here.','Yes/No describes a two-way choice better than a number.']],
 ['The program will not save your record because CTS004 already exists. What do you do?',['Remove the primary key','Check the ID and enter the correct, unused one','Type the record in a different file'],1,['That would allow duplicates and lose the protection.','Correct. The message points to an entry error.','The duplicate would still be wrong.']]],
 next:'Pick a school library or an inventory. Propose five fields, their data types and a primary key.'},
-{k:'#ffb400',on:'#111',name:'Connect the tables',so:'Specific Objectives 2 and 3',min:40,intro:'One table is not enough. Change its structure, add a foreign key and join tables so each fact is stored once.',
+{k:'#ffb400',on:'#111',name:'Connect the tables',so:'Specific Objectives 2 and 3',min:45,intro:'One table is not enough. Change its structure, add a foreign key and join tables so each fact is stored once.',
 goals:['Modify a table by adding a field and changing a field definition.','Identify primary, foreign, candidate and secondary keys in two tables.','Create one-to-many and one-to-one relationships and explain each join.'],
 warm:['From Lesson 2: what does a primary key do, and why is LastName a poor choice?','A primary key uniquely identifies each record. Two students can share a last name, so LastName cannot tell them apart.'],
 title:'Keys that join tables',sc:[
@@ -157,7 +157,7 @@ quiz:[['A foreign key is',['a key from another country’s database','a field th
 ['Which is a one-to-one relationship?',['Student and library card','Class and students','Teacher and lessons taught'],0,['Correct. One card for each student and one student for each card.','One class has many students.','One teacher teaches many lessons.']],
 ['To add ClassID to an existing Students table you',['delete the table and begin again','add the field in Design View and choose its data type','type 5A next to each name in the title'],1,['That would lose your records.','Correct. Adding a field changes the structure and keeps the data.','Data goes in fields, not in the table name.']]],
 next:'Draw two tables for a school library. Mark the primary keys, the foreign key and the type of relationship.'},
-{k:'#007a43',name:'Ask with queries',so:'Specific Objective 4(b)',min:40,intro:'Your data is stored and linked. Now ask it questions, from one simple condition to a calculated balance.',
+{k:'#007a43',name:'Ask with queries',so:'Specific Objective 4(b)',min:45,intro:'Your data is stored and linked. Now ask it questions, from one simple condition to a calculated balance.',
 goals:['Create a select query with one criterion.','Combine two or more criteria with relational and logical operators, using two tables.','Create a calculated field and sort the results.'],
 warm:['From Lesson 3: Students and Classes are joined. Which field joins them, and which side is “many”?','ClassID joins them. Students is the “many” side, because one class has many students.'],
 title:'Questions your database can answer',sc:[
@@ -176,7 +176,7 @@ quiz:[['Criteria: ClassID "5A" and FeePaid <300, on the same row. Which students
 ['To list students from 5A or 5C, the criteria go',['on the same row of one column, joined by And','on two rows of the ClassID column','in the Sort row'],1,['No student is in both classes, so And finds nobody.','Correct. Separate rows mean Or.','Sort only sets the order.']],
 ['A query needs LastName from Students and FormTeacher from Classes. What makes this possible?',['The join on ClassID','Typing the teacher for each student','Sorting both tables'],0,['Correct. The relationship matches each student to a class.','That brings back the repetition you removed in Lesson 3.','Order does not link tables.']]],
 next:'Write two questions a form teacher might ask about the class. Plan the fields and criteria for each.'},
-{k:'#8a2be2',name:'Forms and reports',so:'Specific Objective 4(a) and 4(c)',min:40,intro:'The last stop. Make data entry easy with a form and sub-form, then present a grouped report the principal can use.',
+{k:'#8a2be2',name:'Forms and reports',so:'Specific Objective 4(a) and 4(c)',min:45,intro:'The last stop. Make data entry easy with a form and sub-form, then present a grouped report the principal can use.',
 goals:['Create a form with suitable fields and a sub-form.','Generate a report that is sorted and grouped, with count, sum or average.','Give the report a specific title and justify the design for its reader.'],
 warm:['From Lesson 4: how would you list students who still owe money, largest balance first?','Use Students and Classes. Add the calculated field Balance: [ActivityFee]-[FeePaid], set its criterion to >0 and sort it in descending order.'],
 title:'Forms in, reports out',sc:[
